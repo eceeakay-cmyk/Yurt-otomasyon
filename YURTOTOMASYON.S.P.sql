@@ -513,3 +513,21 @@ BEGIN
     ORDER BY LogID DESC;
 END;
 GO
+
+CREATE OR ALTER PROCEDURE sp_YoneticiGiris
+    @KullaniciAdi NVARCHAR(60),
+    @Sifre        NVARCHAR(200)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT YoneticiID, PersonelID, KullaniciAdi
+    FROM Table_Yonetici
+    WHERE KullaniciAdi = @KullaniciAdi
+      AND Sifre = @Sifre
+      AND AktifMi = 1;
+END;
+
+
+
+
